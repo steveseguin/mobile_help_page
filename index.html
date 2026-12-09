@@ -417,7 +417,19 @@
       </details>
 
       <details>
-        <summary>Android USB camera and microphone</summary>
+        <summary>Use your Android phone as a Windows webcam</summary>
+        <div class="details-body">
+          <ol class="plain-list">
+            <li>On your Windows x64 PC, <a href="https://github.com/steveseguin/vdon_flutter/releases/tag/usb-webcam-v0.1.0-beta.1">download and open VDO.Ninja Webcam</a>. Choose the EXE or extract the ZIP and run setup.</li>
+            <li>On the phone, tap <strong>Use phone as USB webcam</strong>, then <strong>Windows setup</strong>. Connect a USB data cable, enable USB debugging and approve your computer.</li>
+            <li>When the PC says <strong>Camera connected</strong>, select <strong>VDO.Ninja Camera</strong> in your video app. In OBS, add a <strong>Video Capture Device</strong>. Choose your usual microphone.</li>
+          </ol>
+          <p>This requires an Android build with the USB webcam button and a 64-bit DirectShow app on Windows.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Connect an external USB camera or microphone to Android</summary>
         <div class="details-body">
           <ol class="plain-list">
             <li>Connect the UVC camera before publishing. Use a powered hub if it needs more power.</li>
