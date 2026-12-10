@@ -1,6 +1,6 @@
 # Use your Android phone as a Windows webcam
 
-**[Download for Windows x64 (.exe)](https://github.com/steveseguin/vdon_flutter/releases/download/usb-webcam-v0.1.0-beta.5/VDO.Ninja-Webcam-Windows-x64-Setup.exe)** | [Download as ZIP](https://github.com/steveseguin/vdon_flutter/releases/download/usb-webcam-v0.1.0-beta.5/VDO.Ninja-Webcam-Windows-x64.zip) | [Release notes, source and SHA-256 checksums](https://github.com/steveseguin/vdon_flutter/releases/tag/usb-webcam-v0.1.0-beta.5)
+**[Download for Windows x64 (.exe)](https://github.com/steveseguin/mobile_help_page/releases/download/usb-webcam-v0.1.0-beta.5/VDO.Ninja-Webcam-Windows-x64-Setup.exe)** | [Download as ZIP](https://github.com/steveseguin/mobile_help_page/releases/download/usb-webcam-v0.1.0-beta.5/VDO.Ninja-Webcam-Windows-x64.zip) | [Release notes, source and SHA-256 checksums](https://github.com/steveseguin/mobile_help_page/releases/tag/usb-webcam-v0.1.0-beta.5)
 
 1. On the PC, run the installer and open **VDO.Ninja Webcam**. If you downloaded the ZIP, extract it and run the installer inside.
 2. On Android, choose the camera you want. On **Ready to stream**, tap **Send camera to PC over USB**, then **Windows setup**.
