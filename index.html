@@ -3,66 +3,77 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Send your phone camera to OBS or a browser with VDO.Ninja. Get the Android and iOS apps, the Windows USB webcam companion, and setup guides.">
-  <title>VDO.Ninja for Android and iOS</title>
+  <meta name="theme-color" content="#fbfaf7">
+  <meta name="description" content="Stream your Android or iPhone camera to OBS or a browser. Download VDO.Ninja, get the Windows USB webcam companion, and find setup guides.">
+  <title>VDO.Ninja Mobile | Phone camera for OBS</title>
   <link rel="icon" href="app-icon.webp">
   <script>
-    // Installed apps and existing bookmarks open the relevant part of the guide.
+    // Installed apps and existing bookmarks can link directly to the guide.
     var guideAnchors = ['#main','#start-heading','#source-heading','#quality-heading','#platform-heading','#help-heading','#more-heading','#srt'];
     if (new URLSearchParams(location.search).has('app') || guideAnchors.indexOf(location.hash) !== -1) {
       location.replace('guide.html' + location.search + location.hash);
     }
   </script>
-  <style>
-    :root{color-scheme:dark;--bg:#0f151b;--panel:#19232a;--ink:#f4f7f4;--sub:#bac8c9;--line:#354348;--a:#b7edca}
-    *{box-sizing:border-box}
-    html{scroll-padding-top:1.5rem}
-    body{margin:0;background:var(--bg);color:var(--ink);font:1.06rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-    .wrap{width:min(62rem,100%);margin:auto;padding-inline:clamp(1.25rem,5vw,3rem)}
-    header{border-bottom:1px solid var(--line)}
-    nav,footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-    nav{min-height:4.4rem}.brand{letter-spacing:-.04em;font-size:1.18rem;font-weight:780;color:var(--ink);text-decoration:none}
-    a{color:var(--a);text-underline-offset:.2em}a:hover{text-decoration:underline}
-    a:focus-visible{outline:3px solid #eacf79;outline-offset:4px}
-    .skip{position:absolute;top:-5rem;background:var(--bg);padding:.7rem}.skip:focus{top:0;left:1rem}
-    .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(2rem,6vw,5rem);padding-block:clamp(3rem,8vw,6rem)}
-    h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08;letter-spacing:-.045em}
-    h1{font-size:clamp(2.65rem,6vw,4.8rem);max-width:13ch}h2{font-size:clamp(1.85rem,4vw,2.8rem)}h3{font-size:1.25rem}
-    p{color:var(--sub);max-width:59ch}.hero p{margin:1.2rem 0 1.5rem;font-size:1.15rem;max-width:46ch}
-    .appicon{width:clamp(7.5rem,16vw,11rem);height:auto;border-radius:23%}
-    .actions{display:flex;gap:.65rem;align-items:center;flex-wrap:wrap}
-    .button{display:inline-flex;align-items:center;justify-content:center;min-height:2.85rem;padding:.55rem 1.12rem;border:1px solid var(--line);border-radius:.55rem;text-decoration:none;color:var(--ink);font-weight:650}
-    .button:hover{background:#26363a;text-decoration:none}.primary{background:var(--a);border-color:transparent;color:#102218}.primary:hover{background:#cdf7dc}
-    .section{border-top:1px solid var(--line);padding-block:clamp(2.15rem,5vw,3.7rem)}
-    .usb{background:var(--panel)}.usb .wrap{display:grid;grid-template-columns:1.14fr 1fr;gap:clamp(1.8rem,5vw,3.4rem);align-items:start}
-    .usb p{margin:.9rem 0 1.15rem}.usb small{display:block;color:var(--sub);margin-top:.75rem;font-size:.88rem}
-    ol{margin:.2rem 0 0;padding-left:1.45rem}li{padding-left:.28rem;margin:0 0 .6rem}li::marker{color:var(--a);font-weight:bold}
-    .guides p{margin:.85rem 0 1rem}.guides a{display:inline-flex;align-items:center;min-height:2.75rem;margin-right:1.25rem}
-    footer{border-top:1px solid var(--line);font-size:.93rem}footer .wrap{min-height:4.25rem}
-    @media(max-width:43rem){.hero{grid-template-columns:1fr;gap:1.25rem}.appicon{grid-row:1;width:4.3rem}.usb .wrap{grid-template-columns:1fr}.hero p{font-size:1.05rem}}
-  </style>
+  <link rel="preload" href="assets/barlow-semi-condensed-bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/type.css">
+  <link rel="stylesheet" href="assets/mobile.css">
 </head>
 <body>
   <a class="skip" href="#content">Skip to downloads</a>
-  <header><nav class="wrap" aria-label="Main"><a class="brand" href="https://vdo.ninja/">VDO.Ninja</a><a href="guide.html">Mobile guide</a></nav></header>
+  <header class="mast">
+    <nav class="frame nav" aria-label="Main">
+      <a class="brand" href="./" aria-label="VDO.Ninja Mobile home"><img src="app-icon.webp" width="36" height="36" alt=""><span>VDO.Ninja</span><span class="brand-edition">Mobile</span></a>
+      <div class="nav-links">
+        <a href="#usb-webcam"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#usb"/></svg>USB webcam</a>
+        <a href="guide.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#book"/></svg>Guide</a>
+      </div>
+    </nav>
+  </header>
   <main id="content">
-    <section class="wrap hero" aria-labelledby="title">
-      <div><h1 id="title">Your phone camera, live in OBS.</h1>
-        <p>Publish video and audio from Android or iPhone. Open the viewer link in a browser, or add it to your OBS scene as a Browser Source.</p>
-        <div class="actions"><a class="button primary" href="https://play.google.com/store/apps/details?id=flutter.vdo.ninja">Get it on Google Play</a><a class="button" href="https://apps.apple.com/app/id1607609685">Download on the App Store</a></div>
+    <section class="hero" aria-labelledby="title">
+      <picture class="studio">
+        <source media="(max-width: 45rem)" srcset="assets/studio-small.webp 720w, assets/studio.webp 1536w" sizes="100vw">
+        <img src="assets/studio.webp" width="1536" height="1024" alt="A phone on a tripod films a musician playing a synthesizer, with the camera feed visible on a studio monitor." fetchpriority="high">
+      </picture>
+      <div class="hero-copy">
+        <h1 id="title">Your phone.<br><span>Live in OBS.</span></h1>
+        <p>Share your camera and mic with a viewer link. Open it in a browser or paste it into an OBS Browser Source.</p>
+        <div class="stores">
+          <a class="store app-store" href="https://apps.apple.com/app/id1607609685"><img src="assets/app-store.svg" width="120" height="40" alt="Download on the App Store"></a>
+          <a class="store google-play" href="https://play.google.com/store/apps/details?id=flutter.vdo.ninja"><img src="assets/google-play.png" width="646" height="250" alt="Get it on Google Play"></a>
+        </div>
       </div>
-      <img class="appicon" src="app-icon.webp" width="256" height="256" alt="">
     </section>
-    <section class="section usb" id="usb-webcam" aria-labelledby="usb-title"><div class="wrap">
-      <div><h2 id="usb-title">Use Android as a USB webcam</h2>
-        <p>The Windows companion sends your Android camera over a data cable to OBS and other 64-bit DirectShow apps. Use an Android build that offers <strong>Send camera to PC over USB</strong>.</p>
-        <div class="actions"><a class="button primary" href="https://github.com/steveseguin/mobile_help_page/releases/download/usb-webcam-v0.1.0-beta.5/VDO.Ninja-Webcam-Windows-x64-Setup.exe">Download EXE</a><a class="button" href="https://github.com/steveseguin/mobile_help_page/releases/download/usb-webcam-v0.1.0-beta.5/VDO.Ninja-Webcam-Windows-x64.zip">Download ZIP</a></div>
-        <small>Windows x64 · Beta 5 · <a href="https://github.com/steveseguin/mobile_help_page/releases/tag/usb-webcam-v0.1.0-beta.5">Checksums and source</a></small>
+    <section class="frame usb-section" id="usb-webcam" aria-labelledby="usb-title">
+      <div class="usb-copy">
+        <h2 id="usb-title">Use Android as<br class="desktop-break"> a USB webcam.</h2>
+        <p>Connect your phone to a Windows PC with a USB data cable. In the Android app, choose a camera and tap <strong>Send camera to PC over USB</strong>.</p>
+        <a class="text-link" href="guide.html#usb-webcam"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#usb"/></svg>USB setup guide<svg class="icon end" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
       </div>
-      <div><ol><li>Install and open <strong>VDO.Ninja Webcam</strong> on Windows.</li><li>Choose a camera on Android, tap <strong>Send camera to PC over USB</strong>, and follow <strong>Windows setup</strong> to authorize the cable connection.</li><li>In OBS, add a <strong>Video Capture Device</strong> and choose <strong>VDO.Ninja Camera</strong>.</li></ol><a href="guide.html#usb-webcam">USB setup guide</a></div>
-    </div></section>
-    <section class="wrap section guides" aria-labelledby="guide-title"><h2 id="guide-title">Set up your first stream</h2><p>Choose a camera, publish, and bring the viewer link into your production.</p><a href="guide.html">Mobile publishing guide</a><a href="guide.html#srt">Send to OBS with SRT</a></section>
+      <div class="download-card">
+        <div class="download-copy">
+          <div class="platform"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#windows"/></svg>Windows x64 <span aria-hidden="true">/</span> Beta 5</div>
+          <h3>Windows companion</h3>
+          <p>For OBS and other 64-bit DirectShow apps.</p>
+          <div class="downloads">
+            <a class="button primary" href="https://github.com/steveseguin/mobile_help_page/releases/download/usb-webcam-v0.1.0-beta.5/VDO.Ninja-Webcam-Windows-x64-Setup.exe"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"/></svg>Download EXE</a>
+            <a class="button secondary" href="https://github.com/steveseguin/mobile_help_page/releases/download/usb-webcam-v0.1.0-beta.5/VDO.Ninja-Webcam-Windows-x64.zip"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#archive"/></svg>Download ZIP</a>
+          </div>
+          <a class="release-link" href="https://github.com/steveseguin/mobile_help_page/releases/tag/usb-webcam-v0.1.0-beta.5">Checksums and source<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="frame guides" aria-labelledby="guides-title">
+      <h2 id="guides-title">Setup guides</h2>
+      <div class="guide-links">
+        <a href="guide.html"><svg class="icon guide-icon" aria-hidden="true"><use href="assets/icons.svg#book"/></svg><span>Publish your first stream</span><svg class="icon end" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+        <a href="guide.html#srt"><svg class="icon guide-icon" aria-hidden="true"><use href="assets/icons.svg#broadcast"/></svg><span>Send to OBS with SRT</span><svg class="icon end" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg></a>
+      </div>
+    </section>
   </main>
-  <footer><div class="wrap"><a href="https://vdo.ninja/">Open VDO.Ninja</a><a href="https://docs.vdo.ninja/">Documentation</a></div></footer>
+  <footer><div class="frame footer-inner">
+    <a class="footer-brand" href="https://vdo.ninja/">Open VDO.Ninja<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
+    <a href="https://docs.vdo.ninja/">Documentation<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg></a>
+  </div></footer>
 </body>
 </html>
