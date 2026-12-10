@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="How to publish video, audio, and screen sharing with the VDO.Ninja mobile app.">
+  <link rel="icon" href="app-icon.webp">
+  <title>VDO.Ninja App Guide</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --background: #ffffff;
+      --surface: #f5f7f9;
+      --text: #17212b;
+      --muted: #4f5f6d;
+      --border: #d7dfe5;
+      --accent: #0877c9;
+      --success: #167044;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-size: 17px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 10px 12px;
+      background: var(--background);
+      transform: translateY(-160%);
+      z-index: 10;
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    header,
+    main,
+    footer {
+      width: min(100%, 44rem);
+      margin-inline: auto;
+    }
+
+    header {
+      padding: 14px 18px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1,
+    h2,
+    h3,
+    p { margin-top: 0; }
+
+    h1 {
+      margin-bottom: 0;
+      font-size: 1.65rem;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+    }
+
+    main { padding: 0 18px 30px; }
+
+    section {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-child { border-bottom: 0; }
+
+    h2 {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    h3 {
+      margin: 18px 0 6px;
+      font-size: 1rem;
+    }
+
+    .icon {
+      width: 1.2em;
+      height: 1.2em;
+      flex: 0 0 auto;
+      color: var(--accent);
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .steps {
+      display: grid;
+      gap: 13px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: steps;
+    }
+
+    .steps li {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 10px;
+      align-items: start;
+      counter-increment: steps;
+    }
+
+    .steps li::before {
+      content: counter(steps);
+      display: grid;
+      width: 28px;
+      height: 28px;
+      place-items: center;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 50%;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .steps strong { display: block; }
+
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .source {
+      min-width: 0;
+      padding: 13px 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .source .icon {
+      display: block;
+      width: 26px;
+      height: 26px;
+      margin: 0 auto 7px;
+    }
+
+    .source strong,
+    .source span { display: block; }
+
+    .source strong { font-size: .95rem; }
+    .source span { margin-top: 2px; color: var(--muted); font-size: .85rem; line-height: 1.35; }
+
+    .plain-list {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .plain-list li + li { margin-top: 8px; }
+
+    .compact-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .compact-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 9px;
+    }
+
+    .compact-list .icon {
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+    }
+
+    .panel {
+      padding: 15px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .panel > :last-child { margin-bottom: 0; }
+
+    .more-link {
+      display: inline-block;
+      margin-top: 13px;
+      font-size: .95rem;
+    }
+
+    .platform-table-wrap {
+      margin: 0;
+      padding: 0;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 330px;
+      border-collapse: collapse;
+      font-size: .94rem;
+      line-height: 1.35;
+    }
+
+    th,
+    td {
+      padding: 10px 9px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th { background: var(--surface); }
+    tr:last-child td { border-bottom: 0; }
+    th:not(:first-child), td:not(:first-child) { text-align: center; }
+    td:first-child { font-weight: 650; }
+    .yes { color: var(--success); font-weight: 700; }
+
+    details {
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    summary {
+      min-height: 50px;
+      padding: 12px 14px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .details-body {
+      padding: 13px 14px 15px;
+      border-top: 1px solid var(--border);
+    }
+
+    .details-body > :last-child { margin-bottom: 0; }
+
+    code {
+      padding: 2px 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .86em;
+      overflow-wrap: anywhere;
+    }
+
+    .muted { color: var(--muted); }
+    .muted small { font-size: .9rem; }
+
+    footer {
+      padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      font-size: .9rem;
+    }
+
+    footer p { margin-bottom: 7px; }
+
+    @media (max-width: 350px) {
+      html { font-size: 16px; }
+      .source-grid { grid-template-columns: 1fr; }
+      .source { display: grid; grid-template-columns: 28px 1fr; column-gap: 10px; text-align: left; }
+      .source .icon { grid-row: 1 / 3; margin: 2px 0 0; }
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #12171c;
+        --surface: #1b232a;
+        --text: #edf3f7;
+        --muted: #b4c0ca;
+        --border: #3c4852;
+        --accent: #68b9f3;
+        --success: #74d6a7;
+      }
+
+      .steps li::before { color: #10202c; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to guide</a>
+
+  <header>
+    <a href="./">VDO.Ninja mobile apps</a>
+    <h1>How to use VDO.Ninja</h1>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="start-heading">
+      <h2 id="start-heading">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h14v16H5zM9 8l7 4-7 4z"/></svg>
+        Start a stream
+      </h2>
+      <ol class="steps">
+        <li><span><strong>Choose a source</strong>Tap Camera, Screen, or Microphone Only.</span></li>
+        <li><span><strong>Check Publishing Settings</strong>A Stream ID is created automatically if you leave it empty.</span></li>
+        <li><span><strong>Tap CONNECT</strong>Allow the requested camera, microphone, screen, or USB permissions.</span></li>
+        <li><span><strong>Share the Viewer Link</strong>The viewer opens it in a browser; no app is required.</span></li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="source-heading">
+      <h2 id="source-heading">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+        Choose what to share
+      </h2>
+      <div class="source-grid">
+        <div class="source">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>
+          <strong>Camera</strong>
+          <span>Front, back, or ultra-wide</span>
+        </div>
+        <div class="source">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          <strong>Screen</strong>
+          <span>Phone display and supported audio</span>
+        </div>
+        <div class="source">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>
+          <strong>Microphone</strong>
+          <span>Audio-only publishing</span>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="quality-heading">
+      <h2 id="quality-heading">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18v2M9 14v6M14 10v10M19 5v15"/></svg>
+        Better quality for IRL streaming
+      </h2>
+      <div class="panel">
+        <ul class="compact-list">
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span><strong>Pick the right mode:</strong> 1080p30 for detail; 720p60 for smoother motion. Use 1080p60 only on a capable, cool phone.</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18v2M9 14v6M14 10v10M19 5v15"/></svg><span><strong>Protect the connection:</strong> strong Wi-Fi or cellular signal matters more than a high resolution setting.</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8M9 4v4l-3 7a4 4 0 0 0 4 5h4a4 4 0 0 0 4-5l-3-7V4"/></svg><span><strong>Watch heat and power:</strong> shade the phone, allow airflow, close other apps, and lower quality if frames begin to drop.</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1"/></svg><span><strong>Viewer controls bitrate:</strong> try adding <code>&amp;videobitrate=6000</code> to the Viewer Link when the network can sustain it.</span></li>
+        </ul>
+      </div>
+      <a class="more-link" href="https://docs.vdo.ninja/guides/improving-quality-of-the-native-app">More native-app quality tips</a>
+    </section>
+
+    <section aria-labelledby="platform-heading">
+      <h2 id="platform-heading">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 18h6"/></svg>
+        Android and iOS differences
+      </h2>
+      <section class="platform-table-wrap" tabindex="0" aria-label="Scrollable platform feature comparison">
+        <table>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Android</th><th scope="col">iPhone / iPad</th></tr></thead>
+          <tbody>
+            <tr><td>Phone cameras</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><td>Screen sharing</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><td>USB / UVC video</td><td class="yes">Yes</td><td>No</td></tr>
+            <tr><td>System / app audio</td><td>Android 10+ toggle</td><td>Via ReplayKit*</td></tr>
+            <tr><td>External microphone</td><td>Device dependent</td><td>Device dependent</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <p class="muted"><small>*Some apps or protected content may not provide audio to screen capture.</small></p>
+
+      <details>
+        <summary>Screen sharing steps</summary>
+        <div class="details-body">
+          <h3>Android</h3>
+          <ol class="plain-list">
+            <li>Tap <strong>SCREEN</strong>.</li>
+            <li>For device sound, open <strong>Advanced Settings</strong> and enable <strong>Capture System Audio</strong> (Android 10+).</li>
+            <li>Tap <strong>CONNECT</strong> and approve Android's screen-capture prompt.</li>
+          </ol>
+          <h3>iPhone or iPad</h3>
+          <ol class="plain-list">
+            <li>Tap <strong>SCREEN</strong>, then <strong>CONNECT</strong>.</li>
+            <li>Choose <strong>VDO.Ninja Broadcast</strong> in the iOS broadcast picker.</li>
+            <li>Start the broadcast. ReplayKit supplies app audio when the shared app permits it.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details id="usb-webcam">
+        <summary>Use your Android phone as a Windows webcam</summary>
+        <div class="details-body">
+          <ol class="plain-list">
+            <li>On your Windows x64 PC, <a href="./#usb-webcam">download and open VDO.Ninja Webcam</a>. Choose the EXE or extract the ZIP and run setup.</li>
+            <li>On Android, choose a camera. On <strong>Ready to stream</strong>, tap <strong>Send camera to PC over USB</strong>, then <strong>Windows setup</strong>. Connect a USB data cable, enable USB debugging and approve your computer.</li>
+            <li>When the PC says <strong>Camera connected</strong>, select <strong>VDO.Ninja Camera</strong> in your video app. In OBS, add a <strong>Video Capture Device</strong>. Choose your usual microphone.</li>
+          </ol>
+          <p>This requires an Android build with USB webcam output and a 64-bit DirectShow app on Windows.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Connect an external USB camera or microphone to Android</summary>
+        <div class="details-body">
+          <ol class="plain-list">
+            <li>Connect the UVC camera before publishing. Use a powered hub if it needs more power.</li>
+            <li>Accept the Android USB permission prompt and wait for <strong>USB CAMERA</strong> to appear.</li>
+            <li>Tap <strong>USB CAMERA</strong>. Choose the USB microphone in Publishing Settings if needed.</li>
+          </ol>
+          <p>If the option does not appear, reconnect the device, accept permission again, and wait a few seconds.</p>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="help-heading">
+      <h2 id="help-heading">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 1 1 3.3 2.1c-.8.4-1.1.9-1.1 1.9M12 17h.01"/></svg>
+        If something goes wrong
+      </h2>
+      <details>
+        <summary>The stream stops or will not start</summary>
+        <div class="details-body">
+          <ul class="plain-list">
+            <li>Grant every requested permission.</li>
+            <li>Disable Low Power Mode or battery optimization.</li>
+            <li>Lower video quality and try a stronger network.</li>
+            <li>On iOS, use Picture in Picture when leaving the app.</li>
+          </ul>
+        </div>
+      </details>
+      <details>
+        <summary>The viewer cannot see or hear the stream</summary>
+        <div class="details-body">
+          <ul class="plain-list">
+            <li>Share the link instead of retyping it; Stream IDs are case-sensitive.</li>
+            <li>Check the live camera and microphone buttons.</li>
+            <li>Ask the viewer to allow playback and check their volume.</li>
+            <li>Try another network if restrictive Wi-Fi blocks WebRTC.</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="more-heading">
+      <h2 id="more-heading">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+        Optional features
+      </h2>
+
+      <details>
+        <summary>Social Stream Ninja chat and controls</summary>
+        <div class="details-body">
+          <p>Show live chat in the app and remotely control supported Social Stream features while publishing.</p>
+          <ol class="plain-list">
+            <li>Get the session ID from your running Social Stream Ninja app or browser extension.</li>
+            <li>In Publishing Settings, enable <strong>Advanced Settings → Social Stream Ninja Integration</strong>.</li>
+            <li>Enable Social Stream and enter the same session ID.</li>
+            <li>Choose <strong>Peer-to-Peer</strong> for low latency. If that Social Stream session uses a transport password, enter the same one.</li>
+            <li>Alternatively, choose <strong>Server</strong>. In Social Stream Ninja, enable both remote API control and sending chat messages to the API server under <strong>Global settings → Mechanics</strong>.</li>
+          </ol>
+          <p>While live, the chat button shows or hides messages. Open <strong>More → Social Stream Controls</strong> for available overlay, chat, timer, and source controls.</p>
+          <a href="https://docs.vdo.ninja/steves-helper-apps/social-stream-ninja">Social Stream Ninja guide</a>
+        </div>
+      </details>
+
+      <details>
+        <summary>Talk with guests using Room Audio</summary>
+        <div class="details-body">
+          <ol class="plain-list">
+            <li>Enter a <strong>Room name</strong>.</li>
+            <li>Enable <strong>Advanced Settings → Incoming Audio</strong>.</li>
+            <li>Choose <strong>One stream</strong> or <strong>Everyone in room</strong>.</li>
+            <li>Keep Echo Cancellation on when using speakers. Headphones are better.</li>
+          </ol>
+          <p>Guests who need to speak can join <code>https://vdo.ninja/?room=YOUR_ROOM_NAME</code> and publish their microphone. A normal Viewer Link is watch-only.</p>
+          <p>Tap the live <strong>Room audio</strong> or <strong>Listening</strong> badge to mute or unmute all incoming audio.</p>
+        </div>
+      </details>
+
+      <details id="srt">
+        <summary>Send to OBS with SRT</summary>
+        <div class="details-body">
+          <p>Send camera video and microphone audio to an OBS Media Source on the same network. The phone is the SRT caller; OBS is the listener.</p>
+          <ul class="plain-list">
+            <li><a href="https://docs.vdo.ninja/guides/mobile-app/android-srt-to-obs">Android setup guide</a></li>
+            <li><a href="https://docs.vdo.ninja/guides/mobile-app/iphone-srt-to-obs">iPhone setup guide</a></li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>OBS and advanced viewer options</summary>
+        <div class="details-body">
+          <ul class="plain-list">
+            <li>Add the Viewer Link as an OBS Browser Source.</li>
+            <li>Enable <strong>Control audio via OBS</strong> in its properties.</li>
+            <li>Match the Browser Source size to the stream, such as 1920×1080.</li>
+          </ul>
+          <p>See the <a href="https://docs.vdo.ninja/">VDO.Ninja documentation</a> for bitrate, codec, room, and other URL options.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Need help?</strong> Visit the <a href="https://discord.vdo.ninja">VDO.Ninja Discord</a>.</p>
+    <p>Open <a href="https://vdo.ninja">vdo.ninja</a> for the full browser version.</p>
+  </footer>
+  <script>
+    function openGuideSection() {
+      var section = document.getElementById(location.hash.slice(1));
+      if (section && section.tagName === 'DETAILS') section.open = true;
+    }
+    openGuideSection();
+    window.addEventListener('hashchange', openGuideSection);
+  </script>
+</body>
+</html>
