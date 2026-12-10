@@ -5,10 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#151a1a">
-  <meta name="description" content="How to publish video, audio, and screen sharing with the VDO.Ninja mobile app.">
+  <title>VDO.Ninja Mobile Guide | Stream to OBS, Share Your Screen and Set Up Talkback</title>
+  <meta name="description" content="Set up the free VDO.Ninja app for Android, iPhone or iPad. Share a camera or screen, hear chat aloud, record locally, or send a live feed to OBS.">
+  <link rel="canonical" href="https://nativehelp.vdo.ninja/guide.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VDO.Ninja">
+  <meta property="og:title" content="VDO.Ninja mobile streaming guide">
+  <meta property="og:description" content="Set up the free VDO.Ninja app for Android, iPhone or iPad. Share a camera or screen, hear chat aloud, record locally, or send a live feed to OBS.">
+  <meta property="og:url" content="https://nativehelp.vdo.ninja/guide.html">
+  <meta property="og:image" content="https://nativehelp.vdo.ninja/assets/mobile-streaming.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A phone films a live musician beside a studio monitor showing the camera feed.">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="app-icon.webp">
   <link rel="stylesheet" href="assets/type.css">
-  <title>VDO.Ninja App Guide</title>
   <style>
     :root {
       color-scheme: light dark;
@@ -156,7 +167,7 @@
       font-weight: 700;
     }
 
-    .steps strong { display: block; }
+    .steps li > span > strong:first-child { display: block; }
 
     .source-grid {
       display: grid;
@@ -331,7 +342,7 @@
 
   <header>
     <a class="back-link" href="./"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg>VDO.Ninja mobile apps</a>
-    <h1>How to use VDO.Ninja</h1>
+    <h1>VDO.Ninja mobile streaming guide</h1>
   </header>
 
   <main id="main">
@@ -343,8 +354,8 @@
       <ol class="steps">
         <li><span><strong>Choose a source</strong>Tap Camera, Screen, or Microphone Only.</span></li>
         <li><span><strong>Check Publishing Settings</strong>A Stream ID is created automatically if you leave it empty.</span></li>
-        <li><span><strong>Tap CONNECT</strong>Allow the requested camera, microphone, screen, or USB permissions.</span></li>
-        <li><span><strong>Share the Viewer Link</strong>The viewer opens it in a browser; no app is required.</span></li>
+        <li><span><strong>Start publishing</strong>Tap <b>Start stream</b> (or <b>Connect</b> in earlier versions) and allow the permissions for your source.</span></li>
+        <li><span><strong>Share the Viewer Link</strong>Open the link in a browser, or paste it into an OBS Browser Source.</span></li>
       </ol>
     </section>
 
@@ -379,7 +390,7 @@
       </h2>
       <div class="panel">
         <ul class="compact-list">
-          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span><strong>Pick the right mode:</strong> 1080p30 for detail; 720p60 for smoother motion. Use 1080p60 only on a capable, cool phone.</span></li>
+          <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg><span><strong>Choose a frame rate for your shot.</strong> Try 1080p60 for fast motion. If the stream drops frames, lower the resolution or switch to 30 fps.</span></li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18v2M9 14v6M14 10v10M19 5v15"/></svg><span><strong>Protect the connection:</strong> strong Wi-Fi or cellular signal matters more than a high resolution setting.</span></li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4h8M9 4v4l-3 7a4 4 0 0 0 4 5h4a4 4 0 0 0 4-5l-3-7V4"/></svg><span><strong>Watch heat and power:</strong> shade the phone, allow airflow, close other apps, and lower quality if frames begin to drop.</span></li>
           <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.1 1M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.1-1"/></svg><span><strong>Viewer controls bitrate:</strong> try adding <code>&amp;videobitrate=6000</code> to the Viewer Link when the network can sustain it.</span></li>
@@ -399,7 +410,7 @@
           <tbody>
             <tr><td>Phone cameras</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
             <tr><td>Screen sharing</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-            <tr><td>USB / UVC video</td><td class="yes">Yes</td><td>No</td></tr>
+            <tr><td>External USB camera input</td><td class="yes">Yes</td><td>No</td></tr>
             <tr><td>System / app audio</td><td>Android 10+ toggle</td><td>Via ReplayKit*</td></tr>
             <tr><td>External microphone</td><td>Device dependent</td><td>Device dependent</td></tr>
           </tbody>
@@ -407,18 +418,18 @@
       </section>
       <p class="muted"><small>*Some apps or protected content may not provide audio to screen capture.</small></p>
 
-      <details>
+      <details id="screen-sharing">
         <summary>Screen sharing steps</summary>
         <div class="details-body">
           <h3>Android</h3>
           <ol class="plain-list">
             <li>Tap <strong>SCREEN</strong>.</li>
             <li>For device sound, open <strong>Advanced Settings</strong> and enable <strong>Capture System Audio</strong> (Android 10+).</li>
-            <li>Tap <strong>CONNECT</strong> and approve Android's screen-capture prompt.</li>
+            <li>Start the stream and approve Android's screen-capture prompt.</li>
           </ol>
           <h3>iPhone or iPad</h3>
           <ol class="plain-list">
-            <li>Tap <strong>SCREEN</strong>, then <strong>CONNECT</strong>.</li>
+            <li>Choose <strong>Screen</strong> and start the stream.</li>
             <li>Choose <strong>VDO.Ninja Broadcast</strong> in the iOS broadcast picker.</li>
             <li>Start the broadcast. ReplayKit supplies app audio when the shared app permits it.</li>
           </ol>
@@ -482,13 +493,13 @@
     <section aria-labelledby="more-heading">
       <h2 id="more-heading">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
-        Optional features
+        Streaming tools and outputs
       </h2>
 
-      <details>
-        <summary>Social Stream Ninja chat and controls</summary>
+      <details id="social-stream">
+        <summary>Social Stream Ninja chat and text-to-speech (TTS)</summary>
         <div class="details-body">
-          <p>Show live chat in the app and remotely control supported Social Stream features while publishing.</p>
+          <p>Follow live chat on your phone. Turn on text-to-speech to hear messages read aloud while you stream.</p>
           <ol class="plain-list">
             <li>Get the session ID from your running Social Stream Ninja app or browser extension.</li>
             <li>In Publishing Settings, enable <strong>Advanced Settings → Social Stream Ninja Integration</strong>.</li>
@@ -496,22 +507,51 @@
             <li>Choose <strong>Peer-to-Peer</strong> for low latency. If that Social Stream session uses a transport password, enter the same one.</li>
             <li>Alternatively, choose <strong>Server</strong>. In Social Stream Ninja, enable both remote API control and sending chat messages to the API server under <strong>Global settings → Mechanics</strong>.</li>
           </ol>
-          <p>While live, the chat button shows or hides messages. Open <strong>More → Social Stream Controls</strong> for available overlay, chat, timer, and source controls.</p>
+          <p>While live, open the chat panel and tap <strong>Enable Text-to-Speech</strong> to hear new messages on your phone. Open <strong>More → Social Stream Controls</strong> for available overlay, chat, timer, and source controls.</p>
           <a href="https://docs.vdo.ninja/steves-helper-apps/social-stream-ninja">Social Stream Ninja guide</a>
         </div>
       </details>
 
-      <details>
-        <summary>Talk with guests using Room Audio</summary>
+      <details id="talkback">
+        <summary>Director talkback and room audio</summary>
         <div class="details-body">
           <ol class="plain-list">
-            <li>Enter a <strong>Room name</strong>.</li>
-            <li>Enable <strong>Advanced Settings → Incoming Audio</strong>.</li>
-            <li>Choose <strong>One stream</strong> or <strong>Everyone in room</strong>.</li>
+            <li>To hear everyone in a room, enter the <strong>Room name</strong> in Publishing Settings.</li>
+            <li>Open <strong>Advanced Settings → Incoming Audio</strong>.</li>
+            <li>Choose <strong>One stream</strong> and enter your director's Stream ID to hear their cues, or choose <strong>Everyone in room</strong> to hear guests.</li>
             <li>Keep Echo Cancellation on when using speakers. Headphones are better.</li>
           </ol>
           <p>Guests who need to speak can join <code>https://vdo.ninja/?room=YOUR_ROOM_NAME</code> and publish their microphone. A normal Viewer Link is watch-only.</p>
           <p>Tap the live <strong>Room audio</strong> or <strong>Listening</strong> badge to mute or unmute all incoming audio.</p>
+        </div>
+      </details>
+
+      <details id="picture-in-picture">
+        <summary>Use Picture in Picture (PiP)</summary>
+        <div class="details-body">
+          <p><strong>Keep your camera live while using another app.</strong> With a camera stream running, open More actions. On Android, choose <strong>Picture in Picture</strong>. On supported devices running iOS 18 or later, use a single built-in camera and choose <strong>Continue in Picture in Picture</strong>. Keep the floating preview visible.</p>
+          <p><strong>Show your face over an iPhone screen share.</strong> Choose <strong>Screen</strong>, enable <strong>Camera overlay</strong> if available, and start the broadcast. Move the floating camera to a corner clear of what you want to show.</p>
+          <p><strong>Show both cameras in one feed.</strong> On iPhones that offer <strong>Front + Rear Mix</strong>, choose it as your source and select a PiP layout in the <strong>Dual-Camera Mixer</strong>.</p>
+        </div>
+      </details>
+
+      <details id="recording">
+        <summary>Record a copy of your stream on your phone</summary>
+        <div class="details-body">
+          <p>While publishing video, open <strong>More actions</strong>, choose <strong>Recording</strong> and turn on <strong>Local Recording</strong>. Turn it off to finish the clip. Open <strong>Recording</strong> again to play or share it.</p>
+        </div>
+      </details>
+
+      <details id="stream-outputs">
+        <summary>Publish with WHIP, RTMP or SRT</summary>
+        <div class="details-body">
+          <p>Choose a camera and open <strong>Additional outputs</strong> before starting the stream.</p>
+          <ul class="plain-list">
+            <li><strong>WHIP</strong> connects to a streaming service that accepts WebRTC ingest. Choose <strong>Custom WHIP</strong>, then enter the WHIP URL and the stream key if your service requires one.</li>
+            <li><strong>RTMP</strong> sends an additional feed to a compatible RTMP server. Use the receiver's <code>rtmp://</code> publishing address and stream key.</li>
+            <li><strong>SRT</strong> sends a feed to a receiver such as OBS. Open the <a href="#srt">SRT setup steps for OBS</a> for the phone and receiver settings.</li>
+          </ul>
+          <p>RTMP and SRT are experimental. Choose one at a time. On iOS, use a single built-in camera.</p>
         </div>
       </details>
 
