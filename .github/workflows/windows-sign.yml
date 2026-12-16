@@ -106,7 +106,7 @@ jobs:
           if ((Get-FileHash $installer).Hash -ne 'fa73bf47a4da250d185d07561c2bfda387e5e20db77e4570004cf6a133cc10b1') { throw 'Unexpected compiler digest' }
           $process = Start-Process $installer -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /DIR=$env:RUNNER_TEMP\inno" -WindowStyle Hidden -Wait -PassThru
           if ($process.ExitCode) { throw 'Inno Setup unavailable' }
-      - uses: steveseguin/desktop-studio-mixer/.github/actions/windows-signing@9f304098f597259ba51179558791bec1111a2bed
+      - uses: steveseguin/desktop-studio-mixer/.github/actions/windows-signing@8cedc15bbbe5ff51d3508a4a3258c45f3c8305bb
         with:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
