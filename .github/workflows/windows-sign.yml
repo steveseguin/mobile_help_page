@@ -1,0 +1,184 @@
+name: Build and sign Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-signing
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'steveseguin/mobile_help_page' && github.ref == 'refs/heads/main' && github.actor == 'steveseguin'
+    runs-on: windows-2022
+    timeout-minutes: 60
+    outputs:
+      digest: ${{ steps.review.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Rebuild Windows components with pinned source and runtime dependencies
+        shell: pwsh
+        run: |
+          $base = 'https://github.com/steveseguin/mobile_help_page/releases/download/usb-webcam-v0.1.0-beta.5'
+          $inputs = @{
+            'VDO.Ninja-Webcam-Windows-source.zip' = '8fe0dfe9672f4c911b95625bbe55a1c19cd8aa4dd48061e4f97f39e555932ed2'
+            'FFmpeg-9d4ca21220-source.tar.gz' = '693b19b88c741aa9e02566a40c9c090ca64f808aefdd7fcbff8e5d8cc42db04f'
+            'VDO.Ninja-Webcam-Windows-x64-Setup.exe' = '51989e8adbd15558c344560ebab99c04d897fd780e75e61204ba3a7bd49d41c7'
+          }
+          foreach ($name in $inputs.Keys) {
+            Invoke-WebRequest "$base/$name" -OutFile $name
+            if ((Get-FileHash $name).Hash -ne $inputs[$name]) { throw "Unexpected input $name" }
+          }
+          Expand-Archive VDO.Ninja-Webcam-Windows-source.zip upstream
+          foreach ($file in 'build-ffmpeg.sh','ffmpeg-camera.c') {
+            $path = "usb_webcam/windows/$file"
+            if ((Get-Content $path -Raw).Replace("`r",'') -cne (Get-Content "upstream/$path" -Raw).Replace("`r",'')) {
+              throw 'FFmpeg build changed. Refresh the pinned decoder and source together.'
+            }
+          }
+          # Extract the published decoder and adb on the disposable build VM only.
+          $dir = "$env:RUNNER_TEMP/webcam-dependencies"
+          $process = Start-Process ./VDO.Ninja-Webcam-Windows-x64-Setup.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=$dir" -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode) { throw 'Dependencies unavailable' }
+          $runtime = (Get-ChildItem "$dir/runtime-*" -Directory).FullName
+          if (!$runtime) { throw 'Missing dependency directory' }
+          Copy-Item "$runtime/licenses/ffmpeg.txt" "$runtime/LICENSE.txt"
+          Copy-Item "$runtime/licenses/ffmpeg-build.txt" "$runtime/BUILDINFO.txt"
+          Copy-Item "$runtime/licenses/platform-tools.txt" "$runtime/NOTICE.txt"
+          python -m pip install PyInstaller==6.16.0
+          if ($LASTEXITCODE) { throw 'Freezer installation failed' }
+          ./usb_webcam/windows/build-installer.ps1 -Output build -ObsSource "$PWD/upstream/obs" -PlatformTools $runtime -FfmpegDirectory $runtime -StageOnly
+          Copy-Item VDO.Ninja-Webcam-Windows-source.zip build/dist/upstream.zip
+          Copy-Item FFmpeg-9d4ca21220-source.tar.gz build/dist/
+          7z a -tzip -mx=1 "$env:RUNNER_TEMP/input.zip" './build/dist/*'
+      - name: Record exact signing input
+        id: review
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash "$env:RUNNER_TEMP/input.zip").Hash
+          "digest=$hash" >> $env:GITHUB_OUTPUT
+          "Review commit $env:GITHUB_SHA and input.zip SHA-256 $hash before approving signing." >> $env:GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signing-input
+          path: ${{ runner.temp }}/input.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 2
+
+  sign:
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 40
+    environment: windows-signing
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: signing-input
+          path: ${{ runner.temp }}
+      - name: Verify approved input
+        shell: pwsh
+        env:
+          EXPECTED: ${{ needs.build.outputs.digest }}
+        run: |
+          if ((Get-FileHash "$env:RUNNER_TEMP/input.zip").Hash -cne $env:EXPECTED) { throw 'Signing input changed' }
+      - name: Prepare pinned Inno Setup compiler
+        shell: pwsh
+        run: |
+          7z x "$env:RUNNER_TEMP/input.zip" -obuild/dist -y
+          if ($LASTEXITCODE) { throw 'Extraction failed' }
+          $installer = "$env:RUNNER_TEMP/inno.exe"
+          Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-6_5_4/innosetup-6.5.4.exe' -OutFile $installer
+          if ((Get-FileHash $installer).Hash -ne 'fa73bf47a4da250d185d07561c2bfda387e5e20db77e4570004cf6a133cc10b1') { throw 'Unexpected compiler digest' }
+          $process = Start-Process $installer -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER /DIR=$env:RUNNER_TEMP\inno" -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode) { throw 'Inno Setup unavailable' }
+      - uses: steveseguin/desktop-studio-mixer/.github/actions/windows-signing@9f304098f597259ba51179558791bec1111a2bed
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Sign camera, companion, helper, installer and uninstaller
+        shell: pwsh
+        run: |
+          ./usb_webcam/windows/package-installer.ps1 -Output build -Inno "$env:RUNNER_TEMP/inno/ISCC.exe" -SigningScript $env:WINDOWS_SIGNER
+          py -3.12 usb_webcam/windows/package-release.py --installer "build/VDO.Ninja Webcam Setup.exe" --obs-archive build/dist/upstream.zip --ffmpeg-source build/dist/FFmpeg-9d4ca21220-source.tar.gz --output downloads
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: signed-windows
+          path: |
+            downloads/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+
+  verify:
+    needs: sign
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: signed-windows
+          path: signed
+      - name: Check final downloads
+        shell: pwsh
+        run: |
+          $exes = @(Get-ChildItem signed -Recurse -Filter *.exe -File)
+          if (!$exes.Count) { throw 'No signed executables' }
+          foreach ($file in $exes) {
+            $sig = Get-AuthenticodeSignature -LiteralPath $file.FullName
+            if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate -or $sig.SignerCertificate.GetNameInfo('SimpleName', $false) -cne 'Steve Seguin') {
+              throw "Missing trusted signature on $file"
+            }
+            "$($file.Name) SHA-256 $((Get-FileHash $file.FullName).Hash)" >> $env:GITHUB_STEP_SUMMARY
+          }
+      - name: Install, verify registration, open the webcam companion and uninstall
+        shell: pwsh
+        run: |
+          foreach ($line in Get-Content signed/SHA256SUMS.txt) {
+            $digest, $file = $line -split '\s+', 2
+            if ((Get-FileHash "signed/$file").Hash -ne $digest) { throw "Unexpected digest for $file" }
+          }
+          $flags = '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
+          $process = Start-Process ./signed/VDO.Ninja-Webcam-Windows-x64-Setup.exe -ArgumentList $flags -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode) { throw 'Installation failed' }
+          $dir = "$env:LOCALAPPDATA/Programs/VDO.Ninja Webcam"
+          $runtime = (Get-ChildItem "$dir/runtime-*" -Directory).FullName
+          $key = 'HKCU:\Software\Classes\CLSID\{79B15037-FBC3-486E-A32C-084310895672}\InprocServer32'
+          if ((Get-Item $key).GetValue('') -ne "$runtime\vdo-ninja-camera.dll") { throw 'Incorrect camera registration' }
+          $uninstall = (Get-Item "$dir/unins*.exe").FullName
+          $app = "$runtime/VDO.Ninja Webcam.exe"
+          foreach ($file in $uninstall,$app,"$runtime/vdo-ninja-camera.dll","$runtime/vdo-ninja-frames.exe") {
+            $sig = Get-AuthenticodeSignature -LiteralPath $file
+            if ($sig.Status -ne 'Valid' -or !$sig.TimeStamperCertificate -or $sig.SignerCertificate.GetNameInfo('SimpleName', $false) -cne 'Steve Seguin') {
+              throw "Invalid signature for $file"
+            }
+          }
+          $child = Start-Process $app -PassThru
+          for ($i = 0; $i -lt 30; ++$i) {
+            Start-Sleep 1
+            $child.Refresh()
+            if ($child.HasExited -or $child.MainWindowTitle -eq 'VDO.Ninja Webcam') { break }
+          }
+          if ($child.MainWindowTitle -ne 'VDO.Ninja Webcam' -or !$child.CloseMainWindow() -or !$child.WaitForExit(30000)) {
+            throw 'Companion did not open and close normally'
+          }
+          $process = Start-Process $uninstall -ArgumentList $flags -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -or (Test-Path $key)) { throw 'Camera registration survived uninstall' }

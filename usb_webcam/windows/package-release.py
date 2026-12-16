@@ -22,7 +22,9 @@ def add_tracked(archive, checkout, prefix, paths):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--installer", type=Path, required=True)
-    parser.add_argument("--obs", type=Path, required=True)
+    obs = parser.add_mutually_exclusive_group(required=True)
+    obs.add_argument("--obs", type=Path)
+    obs.add_argument("--obs-archive", type=Path, help="Use the pinned OBS sources from a previous webcam source ZIP")
     parser.add_argument("--ffmpeg-source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -45,22 +47,30 @@ def main():
             "README.md", "RELEASING.md", "START-HERE.txt", "CMakeLists.txt", "camera.def",
             "frames.cpp", "preview.cpp", "placeholder.cpp", "usb-link.cpp", "virtualcam-guid.h",
             "companion.py", "receiver.py", "register-camera.ps1", "setup.iss",
-            "build-installer.ps1", "build-ffmpeg.sh", "ffmpeg-camera.c", "package-release.py",
+            "build-installer.ps1", "package-installer.ps1", "build-ffmpeg.sh", "ffmpeg-camera.c", "package-release.py",
         ):
             archive.write(windows / name, f"usb_webcam/windows/{name}")
-        dshow = args.obs / "deps/libdshowcapture/src"
-        capture = dshow / "external/capture-device-support"
-        for checkout in (args.obs, dshow, capture):
-            if not (checkout / ("COPYING" if checkout != capture else "LICENSE")).is_file():
-                raise ValueError(f"Incomplete source tree: {checkout}")
-        add_tracked(archive, args.obs, "obs", [
-            "COPYING", "libobs", "shared/obs-shared-memory-queue",
-            "shared/obs-tiny-nv12-scale", "plugins/win-dshow/virtualcam-module",
-            "deps/libdshowcapture/CMakeLists.txt",
-        ])
-        add_tracked(archive, dshow, "obs/deps/libdshowcapture/src", ["."])
-        add_tracked(archive, capture,
-                    "obs/deps/libdshowcapture/src/external/capture-device-support", ["."])
+        if args.obs_archive:
+            with zipfile.ZipFile(args.obs_archive) as upstream:
+                for name in upstream.namelist():
+                    if name.startswith("obs/") and ".." not in name.split("/") and "\\" not in name:
+                        archive.writestr(name, upstream.read(name))
+                if "obs/COPYING" not in archive.namelist():
+                    raise ValueError("Missing OBS sources")
+        else:
+            dshow = args.obs / "deps/libdshowcapture/src"
+            capture = dshow / "external/capture-device-support"
+            for checkout in (args.obs, dshow, capture):
+                if not (checkout / ("COPYING" if checkout != capture else "LICENSE")).is_file():
+                    raise ValueError(f"Incomplete source tree: {checkout}")
+            add_tracked(archive, args.obs, "obs", [
+                "COPYING", "libobs", "shared/obs-shared-memory-queue",
+                "shared/obs-tiny-nv12-scale", "plugins/win-dshow/virtualcam-module",
+                "deps/libdshowcapture/CMakeLists.txt",
+            ])
+            add_tracked(archive, dshow, "obs/deps/libdshowcapture/src", ["."])
+            add_tracked(archive, capture,
+                        "obs/deps/libdshowcapture/src/external/capture-device-support", ["."])
 
     with (out / "SHA256SUMS.txt").open("w", encoding="ascii", newline="\n") as sums:
         for file in (exe, zipped, sources, ffmpeg):
