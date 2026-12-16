@@ -21,7 +21,9 @@ if ($SigningScript) {
         }
     }
     # Inno signs the installer and uninstaller with the same external signer.
-    $innoOptions = @('/DSignRelease', ('/Swebcam=powershell.exe -NoProfile -NonInteractive -File $q{0}$q $f' -f $signer.Replace('$','$$')))
+    # Keep 32-bit ISCC from launching an x86 signing client on hosted Windows.
+    $shell = if ($env:GITHUB_ACTIONS -eq 'true') { 'pwsh.exe' } else { 'powershell.exe' }
+    $innoOptions = @('/DSignRelease', ('/Swebcam={1} -NoProfile -NonInteractive -File $q{0}$q $f' -f $signer.Replace('$','$$'), $shell))
 }
 # Camera clients and an existing ADB server can keep DLLs loaded across an
 # upgrade. Give each distinct payload its own directory and reuse identical files.
